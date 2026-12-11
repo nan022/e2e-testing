@@ -7,6 +7,8 @@ Isinya diambil dari pengalaman menguji aplikasi web nyata, termasuk kesalahan ya
 ## Isi
 
 ```
+README.md         ringkasan (file ini)
+PANDUAN.md        panduan instalasi sampai penggunaan
 .agents/skills/
   playwright-e2e/
     SKILL.md      panduan untuk agent
@@ -26,6 +28,8 @@ Isinya diambil dari pengalaman menguji aplikasi web nyata, termasuk kesalahan ya
 | Kegagalan umum | Tabel gejala → penyebab |
 
 ## Instalasi
+
+Panduan lengkap dari instalasi sampai menjalankan dan membaca hasil test ada di [PANDUAN.md](PANDUAN.md). Ringkasnya:
 
 Salin folder `playwright-e2e` ke lokasi skill agent Anda.
 
