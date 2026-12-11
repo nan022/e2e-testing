@@ -64,7 +64,8 @@ Hal yang perlu dicek di backend:
 - Tanya user dulu kalau test akan **mengubah data**, terutama di DB bersama: data mana yang boleh dipakai, apa efek lanjutannya (notifikasi, publish, sinkron ke sistem lain).
 - Test alur yang mengubah status bersifat **sekali pakai**. Jangan hardcode ID. Buat script pemilih data (mis. `scripts/pilih-data.ts`, atau bahasa backend aplikasi) yang menulis `data-uji.json`, lalu spec mengimpor file itu.
 - Query pemilih **harus meniru WHERE di query backend yang mengisi tabel UI**. Kalau beda, data terpilih tidak muncul di halaman. Buang juga kasus tepi yang membuat satu kunci muncul ganda, peran yang sama dipegang satu orang, dan data yang sudah setengah diproses.
-- Akses DB dari script cukup SELECT. Baca kredensial dari config aplikasi, jangan disalin dan jangan dicetak.
+- Akses DB dari script cukup SELECT, dengan akun read-only kalau tersedia.
+- **Kredensial tidak boleh masuk ke konteks agent.** Agent tidak membuka, membaca, menampilkan, atau menyalin isi file rahasia (`.env`, `.auth/*.json`, file config DB aplikasi), dan tidak menulis nilai rahasia ke kode, log, atau pesan. Script pemilih data mengambil kredensial sendiri saat berjalan, dari variabel environment yang diisi user (mis. `DB_URL` di `.env`), lalu meneruskannya ke driver/CLI DB lewat environment, bukan argumen command line. Agent cukup menulis script-nya dan menyebut nama variabel yang perlu diisi user. Kalau kredensial tidak tersedia, minta user mengisinya. Jangan mencarinya sendiri.
 - Simpan hasil yang diharapkan per skenario di satu tempat, lalu buat mode `cek` yang membandingkannya dengan DB setelah test. Hasilnya ditulis ke `bukti/`.
 
 ## 5. Menulis spec

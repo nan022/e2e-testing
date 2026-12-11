@@ -101,6 +101,8 @@ Agent seharusnya menyebut `playwright-e2e`. Kalau tidak muncul, tutup lalu buka 
 
 ## 3. Siapkan project test
 
+> Memasang skill **tidak** membuat test apa pun. Skill hanya berisi instruksi untuk agent. Sebelum langkah ini selesai, `npm run test` atau `npx playwright test` akan gagal, misalnya dengan error `Could not read package.json`.
+
 Buka agent di folder **induk** aplikasi Anda (folder yang berisi repo aplikasi), lalu minta:
 
 ```
@@ -234,6 +236,7 @@ Jangan membuka `index.html` dengan klik dua kali, karena tampilannya rusak dan t
 
 | Masalah | Solusi |
 |---|---|
+| `npm run test` gagal: `Could not read package.json` | Project test belum dibuat, atau perintah dijalankan di folder yang salah. Lakukan langkah 3, lalu jalankan test dari folder project test (mis. `myapp-testing`) |
 | Agent tidak mengenali skill | Cek path `.../skills/playwright-e2e/SKILL.md`, lalu buka ulang agent |
 | `npm run login` membuka browser, tapi sesi tidak tersimpan | Login harus di jendela yang dibuka perintah itu, dan jendela browser-nya harus ditutup (bukan jendela Inspector) |
 | Test diarahkan ke halaman login | Sesi habis atau `BASE_URL` berubah; jalankan `npm run login` lagi |
