@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="End2End Testing" width="100%"></p>
+
 # E2E Testing Skills
 
 Skill untuk AI coding agent (Claude Code, Codex, dan agent lain yang membaca format `SKILL.md`). Dengan skill ini, agent bisa menyiapkan, menulis, menjalankan, dan melaporkan **test end-to-end Playwright** untuk aplikasi web apa pun.
@@ -8,6 +10,7 @@ Isinya diambil dari pengalaman menguji aplikasi web nyata, termasuk kesalahan ya
 
 ```
 README.md         ringkasan (file ini)
+assets/banner.svg banner README
 PANDUAN.md        panduan instalasi sampai penggunaan
 .agents/skills/
   playwright-e2e/
