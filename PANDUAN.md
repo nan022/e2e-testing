@@ -28,7 +28,35 @@ Alurnya:
 
 ## 2. Pasang skill
 
-Unduh repo ini:
+### Cara cepat: lewat npx (disarankan)
+
+Tidak perlu clone. Jalankan dari folder project Anda:
+
+```
+# Hanya untuk project ini (terpasang di folder project)
+npx skills add nan022/e2e-testing
+
+# Global, untuk semua project
+npx skills add nan022/e2e-testing -g
+```
+
+CLI akan menanyakan agent mana yang dipakai (Claude Code, Codex, Cursor, dll.). Untuk langsung memilih tanpa pertanyaan:
+
+```
+npx skills add nan022/e2e-testing -g -a claude-code -y
+```
+
+Perintah lain:
+
+| Tujuan | Perintah |
+|---|---|
+| Lihat skill yang tersedia di repo | `npx skills add nan022/e2e-testing --list` |
+| Lihat skill yang terpasang | `npx skills list` (project) atau `npx skills ls -g` (global) |
+| Perbarui ke versi terbaru | `npx skills update` (tambahkan `-g` untuk global) |
+
+### Cara manual
+
+Kalau tidak ingin memakai npx, unduh repo ini:
 
 ```
 git clone https://github.com/nan022/e2e-testing.git
@@ -37,7 +65,7 @@ cd e2e-testing
 
 Lalu salin folder skill ke lokasi yang dibaca agent Anda.
 
-### Claude Code, berlaku untuk semua project (disarankan)
+#### Claude Code, berlaku untuk semua project
 
 macOS / Linux / Git Bash:
 
@@ -53,11 +81,11 @@ New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse .agents\skills\playwright-e2e "$HOME\.claude\skills\"
 ```
 
-### Claude Code, hanya untuk satu project
+#### Claude Code, hanya untuk satu project
 
 Salin ke `<folder-project>/.claude/skills/playwright-e2e/`.
 
-### Agent lain
+#### Agent lain
 
 Salin folder `.agents` ke root project Anda, atau ikuti lokasi skill di dokumentasi agent tersebut. Yang penting, file akhirnya berada di `.../skills/playwright-e2e/SKILL.md`.
 
@@ -219,9 +247,11 @@ Kalau gagal, kirim ke agent **pesan error lengkap dari terminal**. Agent akan me
 
 ## Memperbarui skill
 
+Kalau dipasang lewat npx:
+
 ```
-cd e2e-testing
-git pull
+npx skills update        # skill project
+npx skills update -g     # skill global
 ```
 
-Setelah itu salin ulang folder `playwright-e2e` seperti di langkah 2.
+Kalau dipasang manual: `git pull` di folder repo, lalu salin ulang folder `playwright-e2e` seperti di langkah 2.

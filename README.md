@@ -29,7 +29,35 @@ PANDUAN.md        panduan instalasi sampai penggunaan
 
 ## Instalasi
 
-Panduan lengkap dari instalasi sampai menjalankan dan membaca hasil test ada di [PANDUAN.md](PANDUAN.md). Ringkasnya:
+Panduan lengkap dari instalasi sampai menjalankan dan membaca hasil test ada di [PANDUAN.md](PANDUAN.md).
+
+### Cara cepat: lewat npx (disarankan)
+
+Tidak perlu clone. Jalankan dari folder project Anda:
+
+```
+# Hanya untuk project ini (terpasang di folder project)
+npx skills add nan022/e2e-testing
+
+# Global, untuk semua project
+npx skills add nan022/e2e-testing -g
+```
+
+CLI akan menanyakan agent mana yang dipakai (Claude Code, Codex, Cursor, dll.). Untuk langsung memilih tanpa pertanyaan:
+
+```
+npx skills add nan022/e2e-testing -g -a claude-code -y
+```
+
+Perintah lain:
+
+| Tujuan | Perintah |
+|---|---|
+| Lihat skill yang tersedia di repo | `npx skills add nan022/e2e-testing --list` |
+| Lihat skill yang terpasang | `npx skills list` (project) atau `npx skills ls -g` (global) |
+| Perbarui ke versi terbaru | `npx skills update` (tambahkan `-g` untuk global) |
+
+### Cara manual: salin folder
 
 Salin folder `playwright-e2e` ke lokasi skill agent Anda.
 
