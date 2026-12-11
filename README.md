@@ -52,6 +52,14 @@ CLI akan menanyakan agent mana yang dipakai (Claude Code, Codex, Cursor, dll.). 
 npx skills add nan022/e2e-testing -g -a claude-code -y
 ```
 
+> **Pengguna Claude Code:** Claude Code hanya membaca skill dari `.claude/skills/` (project) atau `~/.claude/skills/` (global), bukan dari `.agents/skills/`. Kalau `/playwright-e2e` tidak muncul di menu `/`, cek apakah skill hanya terpasang di `.agents/skills/`. Pasang ulang dengan agent yang disebutkan:
+>
+> ```
+> npx skills add nan022/e2e-testing -a claude-code
+> ```
+>
+> Setelah itu buka sesi Claude Code baru (atau reload window VS Code), karena daftar skill dibaca saat sesi dimulai.
+
 Perintah lain:
 
 | Tujuan | Perintah |
